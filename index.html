@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Crypto</title>
+    <style>
+        body { font-family: sans-serif; background: #0f0f0f; color: #fff; text-align: center; padding: 50px 20px; }
+        .container { max-width: 400px; margin: auto; background: #1a1a1a; padding: 20px; border-radius: 15px; border: 1px solid #333; }
+        h1 { color: #00ff00; font-size: 24px; }
+        .crypto-card { background: #262626; margin: 15px 0; padding: 15px; border-radius: 10px; }
+        .label { font-weight: bold; color: #888; display: block; margin-bottom: 5px; }
+        .address { font-family: monospace; word-break: break-all; background: #000; padding: 10px; display: block; border-radius: 5px; margin-bottom: 10px; border: 1px solid #00ff00; }
+        button { background: #00ff00; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; }
+        button:active { background: #00cc00; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Support the Stream</h1>
+        <p>Scan or copy the address below to donate</p>
+
+        <div class="crypto-card">
+            <span class="label">Bitcoin (BTC)</span>
+            <span class="address" id="btc-addr">YOUR_BITCOIN_ADDRESS_HERE</span>
+            <button onclick="copyToClipboard('btc-addr')">Copy BTC Address</button>
+        </div>
+
+        <div class="crypto-card">
+            <span class="label">Ethereum / USDT (ERC20)</span>
+            <span class="address" id="eth-addr">YOUR_ETHEREUM_ADDRESS_HERE</span>
+            <button onclick="copyToClipboard('eth-addr')">Copy ETH Address</button>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            alert("Address copied!");
+        }
+    </script>
+</body>
+</html>
